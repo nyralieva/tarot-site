@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Аля Таро | Мистическое пространство</title>
+    <!-- Preconnect for Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #1a0b2e 0%, #0e051c 100%);
+            font-family: 'Inter', sans-serif;
+            color: #f3e9ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* фиолетово-золотой акцент */
+        :root {
+            --purple-deep: #2a0f44;
+            --purple-mystic: #4a1d6d;
+            --gold-light: #f7c873;
+            --gold-dark: #c9a03d;
+            --glow-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(247, 200, 115, 0.15);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* декоративные элементы */
+        .tarot-bg-icon {
+            position: fixed;
+            opacity: 0.03;
+            pointer-events: none;
+            font-size: 12rem;
+            bottom: 0;
+            right: 0;
+            z-index: 0;
+        }
+
+        section {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 3rem;
+        }
+
+        /* header & hero - БЕЗ КРУГЛОЙ АВАТАРКИ */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: rgba(26, 11, 46, 0.6);
+            backdrop-filter: blur(3px);
+            border-radius: 2.5rem;
+            padding: 1.8rem 2rem;
+            border: 1px solid rgba(247, 200, 115, 0.25);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .hero-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #FFF1CF, var(--gold-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #ddd0ff;
+            margin-top: 0.5rem;
+        }
+
+        /* убран круг для аватарки — вместо него просто декоративный элемент */
+        .hero-decoration {
+            font-size: 3.5rem;
+            opacity: 0.7;
+            filter: drop-shadow(0 0 6px rgba(247,200,115,0.5));
+        }
+
+        /* карточки и сетки */
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--gold-light);
+            padding-left: 1rem;
+            letter-spacing: -0.3px;
+        }
+
+        .grid-2cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .price-card, .service-block {
+            background: rgba(25, 12, 43, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(247, 200, 115, 0.3);
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-card:hover, .service-block:hover {
+            border-color: var(--gold-dark);
+            background: rgba(40, 20, 65, 0.85);
+            transform: translateY(-3px);
+        }
+
+        .service-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(120deg, #f3e9ff, #e9ce8b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0;
+        }
+
+        .price-desc {
+            font-size: 0.9rem;
+            color: #cbbff0;
+            margin-top: 0.5rem;
+            border-top: 1px dashed rgba(247, 200, 115, 0.4);
+            padding-top: 0.7rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(199, 147, 52, 0.2);
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gold-light);
+        }
+
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        /* фотогалерея (тематика таро) */
+        .gallery {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .tarot-img {
+            background: #2c1746;
+            border-radius: 1.5rem;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 8px 14px black;
+            transition: 0.2s;
+            border: 1px solid rgba(247, 200, 115, 0.5);
+        }
+        .tarot-img i {
+            font-size: 3.8rem;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+        }
+        .tarot-img span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ссылки соцсети */
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .social-btn {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            padding: 0.9rem 1.8rem;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            border: 1px solid var(--gold-light);
+            transition: 0.2s;
+            color: #f3e9ff;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .social-btn i {
+            font-size: 1.4rem;
+            color: var(--gold-light);
+        }
+        .social-btn:hover {
+            background: var(--gold-dark);
+            color: #1a0b2e;
+            border-color: white;
+        }
+        .social-btn:hover i {
+            color: #1a0b2e;
+        }
+
+        /* услуги группировка */
+        .rituals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        .ritual-item {
+            background: rgba(20, 8, 36, 0.7);
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-left: 3px solid var(--gold-light);
+        }
+        .ritual-name {
+            font-weight: 500;
+        }
+        .ritual-cost {
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(247, 200, 115, 0.2);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .container {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="tarot-bg-icon">
+    <i class="fas fa-moon"></i>
+</div>
+<div class="container">
+    <!-- Шапка / БЕЗ КРУГЛОЙ АВАТАРКИ (убрано кольцо) -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Аля Таро ✨</h1>
+            <p>Мистика · Интуиция · Глубокое знание системы</p>
+            <div style="margin-top: 0.8rem;">
+                <span class="badge"><i class="fas fa-star-of-life"></i> с июня 2021</span>
+                <span class="badge"><i class="fas fa-gem"></i> прогностика Таро</span>
+            </div>
+        </div>
+        <div class="hero-decoration">
+            <i class="fas fa-crystal-ball"></i>
+        </div>
+    </div>
+
+    <!-- 6) Информация - кто ты, что делаешь -->
+    <section>
+        <div class="service-block" style="background: linear-gradient(145deg, #1f113b, #140a28);">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <i class="fas fa-hand-sparkles" style="font-size: 2.8rem; color: var(--gold-light);"></i>
+                <h2 style="font-size: 1.9rem; font-family: 'Cormorant Garamond';">✨ Добро пожаловать в моё пространство!</h2>
+            </div>
+            <p style="margin-top: 1rem; font-size: 1.05rem;"><strong>Меня зовут Аля</strong>, и с июня 2021 года я занимаюсь прогностикой на картах Таро. В своей работе опираюсь в первую очередь на мистический и интуитивный подход в сочетании с твердыми знаниями системы Таро.</p>
+            <div class="flex-row" style="margin-top: 1rem;">
+                <div><i class="fas fa-check-circle" style="color: var(--gold-light);"></i> Детальные ответы на запрос</div>
+                <div><i class="fas fa-user-secret"></i> Абсолютная приватность</div>
+                <div><i class="fas fa-comments"></i> Внимательное обсуждение арканов</div>
+            </div>
+            <p><i class="fas fa-hourglass-half"></i> ⏳ На выполнение расклада — от 20 мин до 1 часа в зависимости от сложности.</p>
+            <p><strong>Направления:</strong> Профессиональная деятельность, финансы, предпринимательство, самореализация; диагностика отношений (любовные, семейные, дружеские); анализ личной жизни (причины одиночества); диагностика негатива; здоровье (аспекты) и материнство; НекроТаро.</p>
+            <p class="price-desc" style="margin-top: 0.8rem;">🔮 Тарологический прогноз — это не окончательный вердикт! Будущее изменчиво и многовариантно, и именно мы сами решаем, какой путь выбрать... ✨🙏💕🔥</p>
+        </div>
+    </section>
+
+    <!-- 1-2) ПРАЙС-ЛИСТ основные консультации + цены -->
+    <section>
+        <h2 class="section-title"><i class="fas fa-coins"></i> 🎴 ТАРО-КОНСУЛЬТАЦИИ: ПРАЙС-ЛИСТ 🎴</h2>
+        <div class="grid-2cols">
+            <div class="price-card">
+                <div class="service-name">✦ Диагностика отношений</div>
+                <div class="price">1500 ₽</div>
+                <div>Полный анализ пары. Перспективы развития или восстановления любовных отношений, выявление 3 лиц, совет.</div>
+            </div>
+            <div class="price-card">
+                <div class="service-name">✦ Диагностика личной жизни</div>
+                <div class="price">1500 ₽</div>
+                <div>Причины одиночества, перспектива. Будущий партнёр: описание внешности, сроки встречи. Совет.</div>
+            </div>
+            <div class="price-card">
+                <div class="service-name">✦ Семейные отношения / Род</div>
+                <div class="price">1500 ₽</div>
+                <div>Анализ семейных связей, родовые сценарии.</div>
+            </div>
+            <div class="price-card">
+                <div class="service-name">✦ Работа, карьера, самореализация</div>
+                <div class="price">1500 ₽</div>
+                <div>Финансы, профессиональный рост, обучение, бизнес.</div>
+            </div>
+            <div class="price-card">
+                <div class="service-name">✦ Диагностика вашей личной ситуации</div>
+                <div class="price">1500 ₽</div>
+                <div>Индивидуальный разбор любой сферы жизни.</div>
+            </div>
+            <div class="price-card">
+                <div class="service-name">✦ Диагностика негатива по всем сферам</div>
+                <div class="price">1800 ₽</div>
+                <div>Выявление порч, сглазов, блоков.</div>
+            </div>
+            <div class="price-card">
+                <div class="service-name">✦ Некро Таро</div>
+                <div class="price">2000 ₽</div>
+                <div>Работа с темами ушедших, родовые каналы, память рода.</div>
+            </div>
+            <div class="price-card">
+                <div class="service-name">✦ Поиск (люди, вещи, ситуации)</div>
+                <div class="price">2000 ₽</div>
+                <div>Направленный поиск пропавших контактов, выход на человека.</div>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; background: #1e0f36; border-radius: 1.5rem; padding: 1rem; text-align: center;">
+            <i class="fas fa-microphone-alt"></i> <strong>Что входит в консультацию:</strong> Срок прогноза до 1 года и более · Глубокий и подробный анализ · Аудио-запись консультации · Фото расклада · Детальное описание каждой позиции карт · Возможность задать уточняющие вопросы после получения записи.
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ СИЛЬНЫЕ РИТУАЛЫ И ПРАЙС (РАБОТА, ЧИСТКИ, ЗАЩИТЫ) -->
+    <section>
+        <h2 class="section-title"><i class="fas fa-fire"></i> Магические ритуалы & работы</h2>
+        <div class="service-block">
+            <h3 style="font-size: 1.5rem;">🏹 РАБОТА НА ВЗАИМООТНОШЕНИЯ</h3>
+            <div class="rituals-grid">
+                <div class="ritual-item"><span class="ritual-name">Гармонизация отношений</span><span class="ritual-cost">3000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Вызов на разговор</span><span class="ritual-cost">2500 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Привязка</span><span class="ritual-cost">7500 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Внушение</span><span class="ritual-cost">4500 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Подавление воли</span><span class="ritual-cost">4500 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Рассорка / Остуда</span><span class="ritual-cost">7500 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Приворот</span><span class="ritual-cost">7000/10000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Сведение судеб</span><span class="ritual-cost">5000/7000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Морок</span><span class="ritual-cost">4500 ₽</span></div>
+            </div>
+
+            <h3 style="font-size: 1.5rem; margin-top: 1.5rem;">✨ ЧИСТКИ И ЗАЩИТЫ</h3>
+            <div class="rituals-grid">
+                <div class="ritual-item"><span class="ritual-name">Чистка от магических воздействий</span><span class="ritual-cost">3000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Бытовой отжиг негатива</span><span class="ritual-cost">3000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Отжиг Женской доли</span><span class="ritual-cost">2500 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Чистка на черных свечах</span><span class="ritual-cost">от 3000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Отливка (воск/свинец)</span><span class="ritual-cost">3000/4000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Чистка дома (по фото)</span><span class="ritual-cost">4500 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Защита от магических воздействий</span><span class="ritual-cost">4000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Защита от соперницы/соперника</span><span class="ritual-cost">4000 ₽</span></div>
+            </div>
+
+            <h3 style="font-size: 1.5rem; margin-top: 1.5rem;">⚰️ СИЛЬНЫЕ РИТУАЛЫ</h3>
+            <div class="rituals-grid">
+                <div class="ritual-item"><span class="ritual-name">Работа через вольт</span><span class="ritual-cost">5000/10000 ₽</span></div>
+                <div class="ritual-item"><span class="ritual-name">Ритуалы через погост</span><span class="ritual-cost">5000/10000 ₽</span></div>
+            </div>
+            <div class="price-desc" style="margin-top: 1rem;">📝 Вся работа конфиденциальна. Для заказа необходим запрос и фото (по необходимости). О сроках и деталях — лично после заказа. Гарантирую серьёзный и профессиональный подход.</div>
+        </div>
+    </section>
+
+    <!-- 4) Фотографии по тематике Таро (символичные иконки / визуал) -->
+    <section>
+        <h2 class="section-title"><i class="fas fa-images"></i> Атмосфера Таро</h2>
+        <div class="gallery">
+            <div class="tarot-img"><i class="fas fa-crown"></i><span>Императрица</span></div>
+            <div class="tarot-img"><i class="fas fa-moon"></i><span>Луна</span></div>
+            <div class="tarot-img"><i class="fas fa-sun"></i><span>Солнце</span></div>
+            <div class="tarot-img"><i class="fas fa-balance-scale"></i><span>Справедливость</span></div>
+            <div class="tarot-img"><i class="fas fa-skull"></i><span>Некро Таро</span></div>
+            <div class="tarot-img"><i class="fas fa-hand-sparkles"></i><span>Кристаллы</span></div>
+        </div>
+        <p style="text-align: center; font-size: 0.8rem; margin-top: 0.5rem;">✨ Карты Таро · Энергии · Арканы ✨</p>
+    </section>
+
+    <!-- 3) ССЫЛКИ (профили, группы) + лс вк -->
+    <section>
+        <h2 class="section-title"><i class="fas fa-link"></i> Связь и сообщество</h2>
+        <div class="social-links">
+            <a href="https://vk.ru/alya_tarot" class="social-btn" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-vk"></i> Личные сообщения | @alya_tarot
+            </a>
+            <a href="https://vk.ru/alya_taro" class="social-btn" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-vk"></i> Группа ВКонтакте | Alya Taro
+            </a>
+            <a href="#" class="social-btn" style="cursor:pointer;" onclick="alert('✉️ Для заказа: напишите в ЛС ВК https://vk.ru/alya_tarot');">
+                <i class="fas fa-envelope"></i> Запись на консультацию
+            </a>
+        </div>
+        <p style="text-align: center; margin-top: 1rem;"><i class="fas fa-lock"></i> Все обсуждения конфиденциальны. Жду ваших вопросов!</p>
+    </section>
+
+    <!-- Удалён блок с оговоркой "Прогнозы Таро не являются абсолютной истиной..." — по вашему запросу -->
+
+    <footer>
+        <p>© 2026 Аля Таро | Мистическое пространство с 2021 | Фиолетово-золотое сияние ✨</p>
+        <p style="margin-top: 0.3rem;"><i class="fas fa-heart" style="color: var(--gold-light);"></i> Ваша судьба — в ваших руках, карты лишь подсказывают путь</p>
+    </footer>
+</div>
+</body>
+</html>
